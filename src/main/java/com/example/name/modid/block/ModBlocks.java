@@ -10,14 +10,15 @@ import com.example.name.modid.LanternMod;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries;
 
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 
-import net.minecraft.block.Block;
-import net.minecraft.item.BlockItem;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemGroups;
-import net.minecraft.registry.*;
-import net.minecraft.util.DyeColor;
-import net.minecraft.util.Identifier;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 
 
 public class ModBlocks {
@@ -77,48 +78,48 @@ public class ModBlocks {
         DyeColor color = lantern.getColor();
         String colorName = color == DyeColor.GRAY ? "dark_gray" : color.getName();
         String prefix = lantern.isTinted() ? "tinted_" : "";
-        Identifier id = new Identifier(LanternMod.MOD_ID, prefix + colorName + "_lantern");
-        Registry.register(Registries.ITEM, id, new BlockItem(lantern, new Item.Settings()));
-        return Registry.register(Registries.BLOCK, id, lantern);
+        ResourceLocation id = new ResourceLocation(LanternMod.MOD_ID, prefix + colorName + "_lantern");
+        Registry.register(BuiltInRegistries.ITEM, id, new BlockItem(lantern, new Item.Properties()));
+        return Registry.register(BuiltInRegistries.BLOCK, id, lantern);
     }
 
     public static void registerModBlocks() {
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL).register(ModBlocks::addItemsToCreativeTab);
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(ModBlocks::addItemsToCreativeTab);
         
     }
 
     private static void addItemsToCreativeTab(FabricItemGroupEntries entries){
-        entries.add(RED_LANTERN);
-        entries.add(ORANGE_LANTERN);
-        entries.add(YELLOW_LANTERN);
-        entries.add(GREEN_LANTERN);
-        entries.add(CYAN_LANTERN);
-        entries.add(LIME_LANTERN);
-        entries.add(LIGHT_BLUE_LANTERN);
-        entries.add(BLUE_LANTERN);
-        entries.add(PURPLE_LANTERN);
-        entries.add(MAGENTA_LANTERN);
-        entries.add(PINK_LANTERN);
-        entries.add(BROWN_LANTERN);
-        entries.add(BLACK_LANTERN);
-        entries.add(DARK_GRAY_LANTERN);
-        entries.add(LIGHT_GRAY_LANTERN);
-        entries.add(WHITE);
-        entries.add(TINTED_RED_LANTERN);
-        entries.add(TINTED_ORANGE_LANTERN);
-        entries.add(TINTED_YELLOW_LANTERN);
-        entries.add(TINTED_GREEN_LANTERN);
-        entries.add(TINTED_CYAN_LANTERN);
-        entries.add(TINTED_LIME_LANTERN);
-        entries.add(TINTED_LIGHT_BLUE_LANTERN);
-        entries.add(TINTED_BLUE_LANTERN);
-        entries.add(TINTED_PURPLE_LANTERN);
-        entries.add(TINTED_MAGENTA_LANTERN);
-        entries.add(TINTED_PINK_LANTERN);
-        entries.add(TINTED_BROWN_LANTERN);
-        entries.add(TINTED_BLACK_LANTERN);
-        entries.add(TINTED_DARK_GRAY_LANTERN);
-        entries.add(TINTED_LIGHT_GRAY_LANTERN);
-        entries.add(TINTED_WHITE);
+        entries.accept(RED_LANTERN);
+        entries.accept(ORANGE_LANTERN);
+        entries.accept(YELLOW_LANTERN);
+        entries.accept(GREEN_LANTERN);
+        entries.accept(CYAN_LANTERN);
+        entries.accept(LIME_LANTERN);
+        entries.accept(LIGHT_BLUE_LANTERN);
+        entries.accept(BLUE_LANTERN);
+        entries.accept(PURPLE_LANTERN);
+        entries.accept(MAGENTA_LANTERN);
+        entries.accept(PINK_LANTERN);
+        entries.accept(BROWN_LANTERN);
+        entries.accept(BLACK_LANTERN);
+        entries.accept(DARK_GRAY_LANTERN);
+        entries.accept(LIGHT_GRAY_LANTERN);
+        entries.accept(WHITE);
+        entries.accept(TINTED_RED_LANTERN);
+        entries.accept(TINTED_ORANGE_LANTERN);
+        entries.accept(TINTED_YELLOW_LANTERN);
+        entries.accept(TINTED_GREEN_LANTERN);
+        entries.accept(TINTED_CYAN_LANTERN);
+        entries.accept(TINTED_LIME_LANTERN);
+        entries.accept(TINTED_LIGHT_BLUE_LANTERN);
+        entries.accept(TINTED_BLUE_LANTERN);
+        entries.accept(TINTED_PURPLE_LANTERN);
+        entries.accept(TINTED_MAGENTA_LANTERN);
+        entries.accept(TINTED_PINK_LANTERN);
+        entries.accept(TINTED_BROWN_LANTERN);
+        entries.accept(TINTED_BLACK_LANTERN);
+        entries.accept(TINTED_DARK_GRAY_LANTERN);
+        entries.accept(TINTED_LIGHT_GRAY_LANTERN);
+        entries.accept(TINTED_WHITE);
     }
 }
