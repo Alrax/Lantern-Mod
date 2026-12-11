@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_lantern",
+  "textures": {
+    "lantern": "lantern-mod:block/magenta_lantern"
+  }
+}

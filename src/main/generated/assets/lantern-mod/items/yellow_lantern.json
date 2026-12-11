@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "lantern-mod:item/yellow_lantern"
+  }
+}
