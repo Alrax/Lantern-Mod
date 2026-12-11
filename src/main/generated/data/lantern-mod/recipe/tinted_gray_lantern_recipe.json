@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "group": "lantern-mod:tinted_lanterns",
   "key": {
-    "!": "lantern-mod:dark_gray_lantern",
+    "!": "lantern-mod:gray_lantern",
     "#": "minecraft:tinted_glass"
   },
   "pattern": [
@@ -11,6 +11,6 @@
     " # "
   ],
   "result": {
-    "id": "lantern-mod:tinted_dark_gray_lantern"
+    "id": "lantern-mod:tinted_gray_lantern"
   }
 }

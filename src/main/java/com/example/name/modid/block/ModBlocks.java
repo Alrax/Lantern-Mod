@@ -43,8 +43,7 @@ public class ModBlocks {
     }
 
     private static Lantern registerLantern(DyeColor color, boolean tinted) {
-        // Keep the original dark_gray block and item IDs in existing worlds.
-        String colorName = color == DyeColor.GRAY ? "dark_gray" : color.getName();
+        String colorName = color.getName();
         String prefix = tinted ? "tinted_" : "";
         Identifier id = Identifier.fromNamespaceAndPath(LanternMod.MOD_ID, prefix + colorName + "_lantern");
         ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id);

@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_dark_gray_lantern": {
+    "has_gray_lantern": {
       "conditions": {
         "items": [
           {
-            "items": "lantern-mod:dark_gray_lantern"
+            "items": "lantern-mod:gray_lantern"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "lantern-mod:tinted_dark_gray_lantern_recipe"
+        "recipes": "lantern-mod:tinted_gray_lantern_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_dark_gray_lantern"
+      "has_gray_lantern"
     ]
   ],
   "rewards": {
     "recipes": [
-      "lantern-mod:tinted_dark_gray_lantern_recipe"
+      "lantern-mod:tinted_gray_lantern_recipe"
     ]
   }
 }

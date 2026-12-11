@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "lantern-mod:dark_gray_lantern_recipe"
+        "recipes": "lantern-mod:gray_lantern_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "lantern-mod:dark_gray_lantern_recipe"
+      "lantern-mod:gray_lantern_recipe"
     ]
   }
 }
