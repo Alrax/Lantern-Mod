@@ -1,14 +1,10 @@
 package com.example.name.modid;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
-import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.client.renderer.RenderType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.example.name.modid.block.ModBlocks;
+import net.fabricmc.api.ModInitializer;
 
 public class LanternMod implements ModInitializer {
 	// This logger is used to write text to the console and the log file.
@@ -16,6 +12,7 @@ public class LanternMod implements ModInitializer {
 	// That way, it's clear which mod wrote info, warnings, and errors.
     public static final Logger LOGGER = LoggerFactory.getLogger("lantern-mod");
 	public static final String MOD_ID = "lantern-mod";
+
 	@Override
 	public void onInitialize() {
 		// This code runs as soon as Minecraft is in a mod-load-ready state.
@@ -23,43 +20,5 @@ public class LanternMod implements ModInitializer {
 		// Proceed with mild caution.
 		
 		ModBlocks.registerModBlocks();
-		
-		if (FabricLoader.getInstance().getEnvironmentType() != EnvType.CLIENT) {
-			return;
-		}
-
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.RED_LANTERN, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.YELLOW_LANTERN, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.ORANGE_LANTERN, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.GREEN_LANTERN, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.LIME_LANTERN, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.BLUE_LANTERN, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.LIGHT_BLUE_LANTERN, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.PURPLE_LANTERN, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.CYAN_LANTERN, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.MAGENTA_LANTERN, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.PINK_LANTERN, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.BROWN_LANTERN, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.BLACK_LANTERN, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.DARK_GRAY_LANTERN, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.LIGHT_GRAY_LANTERN, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.WHITE, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.TINTED_RED_LANTERN, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.TINTED_YELLOW_LANTERN, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.TINTED_ORANGE_LANTERN, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.TINTED_GREEN_LANTERN, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.TINTED_LIME_LANTERN, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.TINTED_BLUE_LANTERN, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.TINTED_LIGHT_BLUE_LANTERN, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.TINTED_PURPLE_LANTERN, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.TINTED_CYAN_LANTERN, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.TINTED_MAGENTA_LANTERN, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.TINTED_PINK_LANTERN, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.TINTED_BROWN_LANTERN, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.TINTED_BLACK_LANTERN, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.TINTED_DARK_GRAY_LANTERN, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.TINTED_LIGHT_GRAY_LANTERN, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.TINTED_WHITE, RenderType.cutout());
-		
 	}
 }
