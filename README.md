@@ -16,5 +16,7 @@ Minecraft Mod for fabric that adds colored lanterns
 4. Launch Minecraft and enjoy the mod!
 
 ## Dependencies
-Fabic Loader: 15.7
-Minecraft: 1.20.4
+- Minecraft 26.3
+- Java 25 or newer
+- Fabric Loader 0.20.1 or newer
+- Fabric API 0.169.0+26.3 or a newer release for Minecraft 26.3
