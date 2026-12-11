@@ -11,11 +11,11 @@
         "entries": [
           {
             "type": "minecraft:item",
-            "name": "lantern-mod:tinted_dark_gray_lantern"
+            "name": "lantern-mod:tinted_gray_lantern"
           }
         ],
         "rolls": 1.0
       }
     ],
-    "random_sequence": "lantern-mod:blocks/tinted_dark_gray_lantern"
+    "random_sequence": "lantern-mod:blocks/tinted_gray_lantern"
   }

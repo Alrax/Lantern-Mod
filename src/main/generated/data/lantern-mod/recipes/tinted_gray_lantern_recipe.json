@@ -1,13 +1,13 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "misc",
-  "group": "lantern-mod:colored_lanterns",
+  "group": "lantern-mod:tinted_lanterns",
   "key": {
     "!": {
-      "item": "minecraft:soul_lantern"
+      "item": "lantern-mod:gray_lantern"
     },
     "#": {
-      "item": "minecraft:gray_stained_glass"
+      "item": "minecraft:tinted_glass"
     }
   },
   "pattern": [
@@ -16,6 +16,6 @@
     " # "
   ],
   "result": {
-    "item": "lantern-mod:dark_gray_lantern"
+    "item": "lantern-mod:tinted_gray_lantern"
   }
 }

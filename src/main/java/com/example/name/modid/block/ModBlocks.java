@@ -36,7 +36,7 @@ public class ModBlocks {
     public static final Block PINK_LANTERN = LANTERNS_BY_COLOR.get(DyeColor.PINK).colored();
     public static final Block BROWN_LANTERN = LANTERNS_BY_COLOR.get(DyeColor.BROWN).colored();
     public static final Block BLACK_LANTERN = LANTERNS_BY_COLOR.get(DyeColor.BLACK).colored();
-    public static final Block DARK_GRAY_LANTERN = LANTERNS_BY_COLOR.get(DyeColor.GRAY).colored();
+    public static final Block GRAY_LANTERN = LANTERNS_BY_COLOR.get(DyeColor.GRAY).colored();
     public static final Block LIGHT_GRAY_LANTERN = LANTERNS_BY_COLOR.get(DyeColor.LIGHT_GRAY).colored();
     public static final Block WHITE = LANTERNS_BY_COLOR.get(DyeColor.WHITE).colored();
 
@@ -53,7 +53,7 @@ public class ModBlocks {
     public static final Block TINTED_PINK_LANTERN = LANTERNS_BY_COLOR.get(DyeColor.PINK).tinted();
     public static final Block TINTED_BROWN_LANTERN = LANTERNS_BY_COLOR.get(DyeColor.BROWN).tinted();
     public static final Block TINTED_BLACK_LANTERN = LANTERNS_BY_COLOR.get(DyeColor.BLACK).tinted();
-    public static final Block TINTED_DARK_GRAY_LANTERN = LANTERNS_BY_COLOR.get(DyeColor.GRAY).tinted();
+    public static final Block TINTED_GRAY_LANTERN = LANTERNS_BY_COLOR.get(DyeColor.GRAY).tinted();
     public static final Block TINTED_LIGHT_GRAY_LANTERN = LANTERNS_BY_COLOR.get(DyeColor.LIGHT_GRAY).tinted();
     public static final Block TINTED_WHITE = LANTERNS_BY_COLOR.get(DyeColor.WHITE).tinted();
 
@@ -75,7 +75,7 @@ public class ModBlocks {
 
     private static Lantern registerLantern(Lantern lantern) {
         DyeColor color = lantern.getColor();
-        String colorName = color == DyeColor.GRAY ? "dark_gray" : color.getName();
+        String colorName = color.getName();
         String prefix = lantern.isTinted() ? "tinted_" : "";
         Identifier id = new Identifier(LanternMod.MOD_ID, prefix + colorName + "_lantern");
         Registry.register(Registries.ITEM, id, new BlockItem(lantern, new Item.Settings()));
@@ -101,7 +101,7 @@ public class ModBlocks {
         entries.add(PINK_LANTERN);
         entries.add(BROWN_LANTERN);
         entries.add(BLACK_LANTERN);
-        entries.add(DARK_GRAY_LANTERN);
+        entries.add(GRAY_LANTERN);
         entries.add(LIGHT_GRAY_LANTERN);
         entries.add(WHITE);
         entries.add(TINTED_RED_LANTERN);
@@ -117,7 +117,7 @@ public class ModBlocks {
         entries.add(TINTED_PINK_LANTERN);
         entries.add(TINTED_BROWN_LANTERN);
         entries.add(TINTED_BLACK_LANTERN);
-        entries.add(TINTED_DARK_GRAY_LANTERN);
+        entries.add(TINTED_GRAY_LANTERN);
         entries.add(TINTED_LIGHT_GRAY_LANTERN);
         entries.add(TINTED_WHITE);
     }
