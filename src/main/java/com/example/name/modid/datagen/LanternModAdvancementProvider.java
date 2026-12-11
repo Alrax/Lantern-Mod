@@ -1,0 +1,58 @@
+package com.example.name.modid.datagen;
+
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import java.util.function.Consumer;
+
+import com.example.name.modid.LanternMod;
+import com.example.name.modid.block.Lantern;
+import com.example.name.modid.block.ModBlocks;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricAdvancementProvider;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.advancements.AdvancementType;
+import net.minecraft.advancements.predicates.ItemPredicate;
+import net.minecraft.advancements.triggers.InventoryChangeTrigger;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+
+public class LanternModAdvancementProvider extends FabricAdvancementProvider {
+    static final Identifier FIRST_COLORED = Identifier.fromNamespaceAndPath(LanternMod.MOD_ID, "first_colored_lantern");
+    static final Identifier FIRST_TINTED = Identifier.fromNamespaceAndPath(LanternMod.MOD_ID, "first_tinted_lantern");
+
+    public LanternModAdvancementProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+        super(output, registries);
+    }
+
+    @Override
+    public void generateAdvancement(HolderLookup.Provider registries, Consumer<AdvancementHolder> consumer) {
+        List<ModBlocks.LanternPair> pairs = ModBlocks.lanternPairs();
+        Lantern[] colored = pairs.stream().map(ModBlocks.LanternPair::colored).toArray(Lantern[]::new);
+        Lantern[] tinted = pairs.stream().map(ModBlocks.LanternPair::tinted).toArray(Lantern[]::new);
+        var items = registries.lookupOrThrow(Registries.ITEM);
+
+        AdvancementHolder firstColored = new Advancement.Builder()
+                .rootDisplay(colored[0].asItem(),
+                        Component.translatable(FIRST_COLORED.toLanguageKey("advancements", "title")),
+                        Component.translatable(FIRST_COLORED.toLanguageKey("advancements", "description")),
+                        Identifier.withDefaultNamespace("gui/advancements/backgrounds/stone"),
+                        AdvancementType.TASK, true, false, false)
+                .addCriterion("has_colored_lantern",
+                        InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, colored)))
+                .build(FIRST_COLORED);
+        consumer.accept(firstColored);
+
+        consumer.accept(new Advancement.Builder()
+                .parent(firstColored)
+                .display(tinted[0].asItem(),
+                        Component.translatable(FIRST_TINTED.toLanguageKey("advancements", "title")),
+                        Component.translatable(FIRST_TINTED.toLanguageKey("advancements", "description")),
+                        AdvancementType.TASK, true, false, false)
+                .addCriterion("has_tinted_lantern",
+                        InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, tinted)))
+                .build(FIRST_TINTED));
+    }
+}

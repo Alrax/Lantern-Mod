@@ -23,5 +23,13 @@ public class LanternModLanguageProvider extends FabricLanguageProvider {
             translations.add(pair.colored(), colorName + " Lantern");
             translations.add(pair.tinted(), "Tinted " + colorName + " Lantern");
         }
+        translations.add(LanternModAdvancementProvider.FIRST_COLORED.toLanguageKey("advancements", "title"),
+                "A colorful one !");
+        translations.add(LanternModAdvancementProvider.FIRST_COLORED.toLanguageKey("advancements", "description"),
+                "Obtain any colored lantern.");
+        translations.add(LanternModAdvancementProvider.FIRST_TINTED.toLanguageKey("advancements", "title"),
+                "A shady one !");
+        translations.add(LanternModAdvancementProvider.FIRST_TINTED.toLanguageKey("advancements", "description"),
+                "Obtain any tinted lantern.");
     }
 }
