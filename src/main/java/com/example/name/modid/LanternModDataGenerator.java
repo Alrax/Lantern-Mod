@@ -3,6 +3,7 @@ package com.example.name.modid;
 import com.example.name.modid.datagen.LanternModBlockTagProvider;
 import com.example.name.modid.datagen.LanternModItemTagProvider;
 import com.example.name.modid.datagen.LanternModLootTableProvider;
+import com.example.name.modid.datagen.LanternModModelProvider;
 import com.example.name.modid.datagen.LanternModRecipeProvider;
 
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
@@ -16,5 +17,6 @@ public class LanternModDataGenerator implements DataGeneratorEntrypoint {
         LanternModBlockTagProvider blockTags = pack.addProvider(LanternModBlockTagProvider::new);
         pack.addProvider((output, registries) -> new LanternModItemTagProvider(output, registries, blockTags));
         pack.addProvider(LanternModLootTableProvider::new);
+        pack.addProvider(LanternModModelProvider::new);
     }
 }
