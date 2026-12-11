@@ -1,0 +1,49 @@
+{
+  "criteria": {
+    "has_colored_lantern": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "lantern-mod:white_lantern",
+              "lantern-mod:orange_lantern",
+              "lantern-mod:magenta_lantern",
+              "lantern-mod:light_blue_lantern",
+              "lantern-mod:yellow_lantern",
+              "lantern-mod:lime_lantern",
+              "lantern-mod:pink_lantern",
+              "lantern-mod:gray_lantern",
+              "lantern-mod:light_gray_lantern",
+              "lantern-mod:cyan_lantern",
+              "lantern-mod:purple_lantern",
+              "lantern-mod:blue_lantern",
+              "lantern-mod:brown_lantern",
+              "lantern-mod:green_lantern",
+              "lantern-mod:red_lantern",
+              "lantern-mod:black_lantern"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png",
+    "description": {
+      "translate": "advancements.lantern-mod.first_colored_lantern.description"
+    },
+    "icon": {
+      "item": "lantern-mod:white_lantern"
+    },
+    "title": {
+      "translate": "advancements.lantern-mod.first_colored_lantern.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_colored_lantern"
+    ]
+  ]
+}

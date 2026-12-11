@@ -1,0 +1,49 @@
+{
+  "parent": "lantern-mod:first_colored_lantern",
+  "criteria": {
+    "has_tinted_lantern": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "lantern-mod:tinted_white_lantern",
+              "lantern-mod:tinted_orange_lantern",
+              "lantern-mod:tinted_magenta_lantern",
+              "lantern-mod:tinted_light_blue_lantern",
+              "lantern-mod:tinted_yellow_lantern",
+              "lantern-mod:tinted_lime_lantern",
+              "lantern-mod:tinted_pink_lantern",
+              "lantern-mod:tinted_gray_lantern",
+              "lantern-mod:tinted_light_gray_lantern",
+              "lantern-mod:tinted_cyan_lantern",
+              "lantern-mod:tinted_purple_lantern",
+              "lantern-mod:tinted_blue_lantern",
+              "lantern-mod:tinted_brown_lantern",
+              "lantern-mod:tinted_green_lantern",
+              "lantern-mod:tinted_red_lantern",
+              "lantern-mod:tinted_black_lantern"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.lantern-mod.first_tinted_lantern.description"
+    },
+    "icon": {
+      "item": "lantern-mod:tinted_white_lantern"
+    },
+    "title": {
+      "translate": "advancements.lantern-mod.first_tinted_lantern.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_tinted_lantern"
+    ]
+  ]
+}

@@ -1,4 +1,8 @@
 {
+  "advancements.lantern-mod.first_colored_lantern.description": "Obtain any colored lantern.",
+  "advancements.lantern-mod.first_colored_lantern.title": "A colorful one !",
+  "advancements.lantern-mod.first_tinted_lantern.description": "Obtain any tinted lantern.",
+  "advancements.lantern-mod.first_tinted_lantern.title": "A shady one !",
   "block.lantern-mod.black_lantern": "Black Lantern",
   "block.lantern-mod.blue_lantern": "Blue Lantern",
   "block.lantern-mod.brown_lantern": "Brown Lantern",
