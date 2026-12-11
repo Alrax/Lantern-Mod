@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "lantern-mod:colored_lanterns",
+  "key": {
+    "!": "minecraft:soul_lantern",
+    "#": "minecraft:orange_stained_glass"
+  },
+  "pattern": [
+    " # ",
+    "#!#",
+    " # "
+  ],
+  "result": {
+    "id": "lantern-mod:orange_lantern"
+  }
+}

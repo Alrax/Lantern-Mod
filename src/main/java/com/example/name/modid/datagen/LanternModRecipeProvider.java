@@ -1,57 +1,62 @@
 package com.example.name.modid.datagen;
 
+import java.util.concurrent.CompletableFuture;
+
 import com.example.name.modid.block.Lantern;
 import com.example.name.modid.block.ModBlocks;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeOutput;
-import net.minecraft.data.recipes.ShapedRecipeBuilder;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.DyeColor;
+import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 
 public class LanternModRecipeProvider extends FabricRecipeProvider {
-    public LanternModRecipeProvider(FabricDataOutput output) {
-        super(output);
+    public LanternModRecipeProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+        super(output, registries);
     }
 
     @Override
-    public void buildRecipes(RecipeOutput exporter) {
-        for (ModBlocks.LanternPair pair : ModBlocks.lanternPairs()) {
-            DyeColor color = pair.colored().getColor();
-            ResourceLocation stainedGlass = new ResourceLocation("minecraft", color.getName() + "_stained_glass");
-            offerColoredLantern(exporter, pair.colored(), requireItem(stainedGlass));
-            offerTintedLantern(exporter, pair.tinted(), pair.colored());
-        }
+    protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries,
+            BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+        return new RecipeProvider(recipes, advancements) {
+            @Override
+            public void buildRecipes() {
+                for (ModBlocks.LanternPair pair : ModBlocks.lanternPairs()) {
+                    Identifier glassId = Identifier.withDefaultNamespace(pair.colored().getColor().getName() + "_stained_glass");
+                    Item stainedGlass = BuiltInRegistries.ITEM.getOptional(glassId)
+                            .orElseThrow(() -> new IllegalStateException("Missing recipe item: " + glassId));
+                    offerLantern(pair.colored(), Items.SOUL_LANTERN, stainedGlass, "lantern-mod:colored_lanterns");
+                    offerLantern(pair.tinted(), pair.colored(), Items.TINTED_GLASS, "lantern-mod:tinted_lanterns");
+                }
+            }
+
+            private void offerLantern(Lantern result, ItemLike center, Item glass, String group) {
+                Identifier recipeId = BuiltInRegistries.BLOCK.getKey(result).withSuffix("_recipe");
+                shaped(RecipeCategory.MISC, result)
+                        .pattern(" # ")
+                        .pattern("#!#")
+                        .pattern(" # ")
+                        .define('#', glass)
+                        .define('!', center)
+                        .group(group)
+                        .unlockedBy(getHasName(center), has(center))
+                        .save(output, ResourceKey.create(Registries.RECIPE, recipeId));
+            }
+        };
     }
 
-    private void offerColoredLantern(RecipeOutput exporter, Lantern output, Item stainedGlass) {
-        offerLantern(exporter, output, Items.SOUL_LANTERN, stainedGlass, "lantern-mod:colored_lanterns");
-    }
-
-    private void offerTintedLantern(RecipeOutput exporter, Lantern output, Lantern coloredLantern) {
-        offerLantern(exporter, output, coloredLantern, Items.TINTED_GLASS, "lantern-mod:tinted_lanterns");
-    }
-
-    private void offerLantern(RecipeOutput exporter, Lantern output, ItemLike center, Item glass, String group) {
-        ResourceLocation id = BuiltInRegistries.BLOCK.getKey(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, output)
-                .pattern(" # ")
-                .pattern("#!#")
-                .pattern(" # ")
-                .define('#', glass)
-                .define('!', center)
-                .group(group)
-                .unlockedBy(getHasName(center), has(center))
-                .save(exporter, new ResourceLocation(id.getNamespace(), id.getPath() + "_recipe"));
-    }
-
-    private Item requireItem(ResourceLocation id) {
-        return BuiltInRegistries.ITEM.getOptional(id)
-                .orElseThrow(() -> new IllegalStateException("Missing recipe item: " + id));
+    @Override
+    public String getName() {
+        return "Lantern recipes";
     }
 }

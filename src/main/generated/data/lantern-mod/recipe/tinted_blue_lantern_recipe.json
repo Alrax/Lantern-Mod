@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "lantern-mod:tinted_lanterns",
+  "key": {
+    "!": "lantern-mod:blue_lantern",
+    "#": "minecraft:tinted_glass"
+  },
+  "pattern": [
+    " # ",
+    "#!#",
+    " # "
+  ],
+  "result": {
+    "id": "lantern-mod:tinted_blue_lantern"
+  }
+}
