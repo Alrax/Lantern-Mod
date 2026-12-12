@@ -19,10 +19,10 @@ import net.minecraft.world.level.block.Block;
 
 public class ModBlocks {
     private static final List<DyeColor> CREATIVE_TAB_ORDER = List.of(
-            DyeColor.RED, DyeColor.ORANGE, DyeColor.YELLOW, DyeColor.GREEN,
-            DyeColor.CYAN, DyeColor.LIME, DyeColor.LIGHT_BLUE, DyeColor.BLUE,
-            DyeColor.PURPLE, DyeColor.MAGENTA, DyeColor.PINK, DyeColor.BROWN,
-            DyeColor.BLACK, DyeColor.GRAY, DyeColor.LIGHT_GRAY, DyeColor.WHITE
+            DyeColor.WHITE, DyeColor.LIGHT_GRAY, DyeColor.GRAY, DyeColor.BLACK,
+            DyeColor.BROWN, DyeColor.RED, DyeColor.ORANGE, DyeColor.YELLOW,
+            DyeColor.LIME, DyeColor.GREEN, DyeColor.CYAN, DyeColor.LIGHT_BLUE,
+            DyeColor.BLUE, DyeColor.PURPLE, DyeColor.MAGENTA, DyeColor.PINK
     );
     private static final Map<DyeColor, LanternPair> LANTERNS_BY_COLOR = registerLanterns();
 
