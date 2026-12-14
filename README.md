@@ -1,19 +1,40 @@
-# Lantern Mod
+# Colored Lanterns
 
 ## Description
 
-Minecraft Mod for fabric that adds colored lanterns
+Colored Lanterns adds **288 lantern variants** in all 16 Minecraft dye colors for Fabric.
+
+[Alrax](https://github.com/Alrax) is experimenting with a few updates to [the original mod](https://github.com/rainbowpython/Lantern-Mod) in this fork.
 
 ## Features
-16 Colored Lanterns
-16 Tinted Lanterns
+
+| Lantern family | Variants | Light level |
+| --- | ---: | ---: |
+| Colored lanterns | 16 | 15 |
+| Tinted lanterns | 16 | 12 |
+| Colored copper lanterns | 64 | 15 |
+| Tinted copper lanterns | 64 | 12 |
+| Waxed colored copper lanterns | 64 | 15 |
+| Waxed tinted copper lanterns | 64 | 12 |
+| **Total** | **288** | |
+
+## Crafting
+
+<!-- ![Lantern crafting recipes]() -->
+
+| Lantern | Ingredients |
+| --- | --- |
+| Colored | Soul lantern + 4 stained glass blocks of one color |
+| Colored copper | Unwaxed copper lantern + 4 stained glass blocks of one color |
+| Tinted | Colored lantern + 4 tinted glass blocks |
+| Tinted copper | Unwaxed colored copper lantern + 4 tinted glass blocks |
 
 ## Installation
 
-1. Download the mod files from the releases section.
-2. Locate your Minecraft mods folder.
-3. Copy the downloaded mod file into the mods folder.
-4. Launch Minecraft and enjoy the mod!
+1. Install Java 25 or newer and [Fabric Loader](https://fabricmc.net/use/installer/) for Minecraft 26.3.
+2. Download [Fabric API](https://modrinth.com/mod/fabric-api) for Minecraft 26.3 and the Colored Lanterns JAR from this repository's releases.
+3. Place **both JAR files** in the `mods` folder of your Minecraft installation. Create the folder if needed.
+4. Launch Minecraft using the Fabric profile.
 
 ## Dependencies
 - Minecraft 26.3
