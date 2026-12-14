@@ -23,6 +23,18 @@ jobs:
         with:
           java-version: '25'
           distribution: 'microsoft'
+      - name: Generate resources
+        if: runner.os == 'Linux'
+        run: ./gradlew runDatagen
+      - name: Verify generated resources
+        if: runner.os == 'Linux'
+        run: |
+          changes=$(git status --porcelain --untracked-files=all -- src/main/generated)
+          if [[ -n "$changes" ]]; then
+            echo "::error::Run ./gradlew runDatagen and commit the changes in src/main/generated."
+            printf '%s\n' "$changes"
+            exit 1
+          fi
       - name: build
         run: ./gradlew build
       - name: capture build artifacts
