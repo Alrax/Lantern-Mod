@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_orange_exposed_copper_lantern": {
+      "conditions": {
+        "items": [
+          {
+            "items": "colored-lanterns:orange_exposed_copper_lantern"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "colored-lanterns:tinted_orange_exposed_copper_lantern_recipe"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_orange_exposed_copper_lantern"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "colored-lanterns:tinted_orange_exposed_copper_lantern_recipe"
+    ]
+  }
+}

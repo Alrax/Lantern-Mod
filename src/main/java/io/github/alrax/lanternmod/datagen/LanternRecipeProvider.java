@@ -12,6 +12,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.world.item.HoneycombItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
@@ -30,8 +31,12 @@ public class LanternRecipeProvider extends FabricRecipeProvider {
             @Override
             public void buildRecipes() {
                 for (LanternVariant variant : ModBlocks.lanternVariants()) {
-                    String base = getItemName(variant.base());
-                    if (variant.tinted()) {
+                    Block unwaxed = unwaxed(variant.block());
+                    String base = getItemName(unwaxed(variant.base()));
+                    if (unwaxed != variant.block()) {
+                        String prefix = variant.tinted() ? "waxing_tinted_" : "waxing_";
+                        offerWaxing(variant.block(), unwaxed, LanternMod.id(prefix + base).toString());
+                    } else if (variant.tinted()) {
                         offerLantern(variant.block(), variant.coloredBlock(), Items.TINTED_GLASS,
                                 LanternMod.id("tinted_" + base).toString());
                     } else {
@@ -39,6 +44,18 @@ public class LanternRecipeProvider extends FabricRecipeProvider {
                                 LanternMod.id("colored_" + base).toString());
                     }
                 }
+            }
+
+            private static Block unwaxed(Block block) {
+                return HoneycombItem.WAX_OFF_BY_BLOCK.get().getOrDefault(block, block);
+            }
+
+            private void offerWaxing(Block result, Block plain, String group) {
+                shapeless(RecipeCategory.BUILDING_BLOCKS, result)
+                        .requires(plain).requires(Items.HONEYCOMB)
+                        .group(group)
+                        .unlockedBy(getHasName(plain), has(plain))
+                        .save(output, getConversionRecipeName(result, Items.HONEYCOMB));
             }
 
             private void offerLantern(Block result, ItemLike center, Item glass, String group) {

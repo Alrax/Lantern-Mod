@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "colored-lanterns:block/tinted_red_weathered_copper_lantern"
+    },
+    "hanging=true": {
+      "model": "colored-lanterns:block/tinted_red_weathered_copper_lantern_hanging"
+    }
+  }
+}

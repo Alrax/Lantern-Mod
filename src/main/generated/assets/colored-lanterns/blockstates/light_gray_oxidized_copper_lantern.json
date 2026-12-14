@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "colored-lanterns:block/light_gray_oxidized_copper_lantern"
+    },
+    "hanging=true": {
+      "model": "colored-lanterns:block/light_gray_oxidized_copper_lantern_hanging"
+    }
+  }
+}

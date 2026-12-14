@@ -6,6 +6,8 @@ import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.world.item.HoneycombItem;
+import net.minecraft.world.level.block.Block;
 
 public class LanternModelProvider extends FabricModelProvider {
     public LanternModelProvider(FabricPackOutput output) {
@@ -15,7 +17,17 @@ public class LanternModelProvider extends FabricModelProvider {
     @Override
     public void generateBlockStateModels(BlockModelGenerators models) {
         for (LanternVariant variant : ModBlocks.lanternVariants()) {
-            models.createLantern(variant.block());
+            Block block = variant.block();
+            if (HoneycombItem.WAX_OFF_BY_BLOCK.get().containsKey(block)) {
+                continue;
+            }
+
+            Block waxed = HoneycombItem.WAXABLES.get().get(block);
+            if (waxed == null) {
+                models.createLantern(block);
+            } else {
+                models.createCopperLantern(block, waxed);
+            }
         }
     }
 

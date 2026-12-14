@@ -9,6 +9,7 @@ import java.util.function.Function;
 
 import io.github.alrax.lanternmod.LanternMod;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -21,6 +22,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LanternBlock;
+import net.minecraft.world.level.block.WeatheringCopperCollection;
+import net.minecraft.world.level.block.WeatheringLanternBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 public class ModBlocks {
@@ -45,12 +48,30 @@ public class ModBlocks {
             Block tinted = register("tinted_" + name, LanternBlock::new, properties(Blocks.SOUL_LANTERN, true));
             addPair(variants, LanternVariant.colored(color, Blocks.SOUL_LANTERN, colored), tinted);
         }
+        for (DyeColor color : COLOR_ORDER) {
+            var colored = WeatheringCopperCollection.zipMap(Blocks.COPPER_LANTERN, registerCopper(color, false),
+                    (base, block) -> LanternVariant.colored(color, base, block));
+            WeatheringCopperCollection.zipApply(colored, registerCopper(color, true),
+                    (coloredVariant, tintedBlock) -> addPair(variants, coloredVariant, tintedBlock));
+        }
         return List.copyOf(variants);
     }
 
     private static void addPair(List<LanternVariant> variants, LanternVariant colored, Block tinted) {
         variants.add(colored);
         variants.add(colored.withTintedBlock(tinted));
+    }
+
+    private static WeatheringCopperCollection<Block> registerCopper(DyeColor color, boolean tinted) {
+        String prefix = (tinted ? "tinted_" : "") + color.getName() + "_";
+        var unwaxedNames = WeatheringCopperCollection.PREFIXES.weathering()
+                .map(stage -> prefix + stage + "copper_lantern");
+        var names = new WeatheringCopperCollection<>(unwaxedNames, unwaxedNames.map(name -> "waxed_" + name));
+        var blocks = WeatheringCopperCollection.registerBlocks(names, ModBlocks::register,
+                (stage, properties) -> new LanternBlock(properties), WeatheringLanternBlock::new,
+                stage -> properties(Blocks.COPPER_LANTERN.weathering().unaffected(), tinted));
+        OxidizableBlocksRegistry.registerWeatheringCopperBlocks(blocks);
+        return blocks;
     }
 
     private static BlockBehaviour.Properties properties(Block base, boolean tinted) {

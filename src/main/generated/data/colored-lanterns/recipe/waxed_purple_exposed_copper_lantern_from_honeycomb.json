@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "colored-lanterns:waxing_exposed_copper_lantern",
+  "ingredients": [
+    "colored-lanterns:purple_exposed_copper_lantern",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "colored-lanterns:waxed_purple_exposed_copper_lantern"
+  }
+}
