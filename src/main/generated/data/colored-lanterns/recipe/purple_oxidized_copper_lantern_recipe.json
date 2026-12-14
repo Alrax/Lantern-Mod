@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "colored-lanterns:colored_oxidized_copper_lantern",
+  "key": {
+    "!": "minecraft:oxidized_copper_lantern",
+    "#": "minecraft:purple_stained_glass"
+  },
+  "pattern": [
+    " # ",
+    "#!#",
+    " # "
+  ],
+  "result": {
+    "id": "colored-lanterns:purple_oxidized_copper_lantern"
+  }
+}

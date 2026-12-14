@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "colored-lanterns:block/green_lantern"
+    },
+    "hanging=true": {
+      "model": "colored-lanterns:block/green_lantern_hanging"
+    }
+  }
+}

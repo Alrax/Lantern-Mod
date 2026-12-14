@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "colored-lanterns:tinted_soul_lantern",
+  "key": {
+    "!": "colored-lanterns:light_blue_lantern",
+    "#": "minecraft:tinted_glass"
+  },
+  "pattern": [
+    " # ",
+    "#!#",
+    " # "
+  ],
+  "result": {
+    "id": "colored-lanterns:tinted_light_blue_lantern"
+  }
+}

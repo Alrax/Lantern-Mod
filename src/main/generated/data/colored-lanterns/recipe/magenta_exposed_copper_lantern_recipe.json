@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "colored-lanterns:colored_exposed_copper_lantern",
+  "key": {
+    "!": "minecraft:exposed_copper_lantern",
+    "#": "minecraft:magenta_stained_glass"
+  },
+  "pattern": [
+    " # ",
+    "#!#",
+    " # "
+  ],
+  "result": {
+    "id": "colored-lanterns:magenta_exposed_copper_lantern"
+  }
+}

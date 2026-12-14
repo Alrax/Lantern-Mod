@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_lantern",
+  "textures": {
+    "lantern": "colored-lanterns:block/tinted_white_exposed_copper_lantern"
+  }
+}
