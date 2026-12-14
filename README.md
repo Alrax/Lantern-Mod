@@ -1,10 +1,10 @@
 # Colored Lanterns
 
-## Description
+I maintain Colored Lanterns, a fork of [Lantern Mod](https://github.com/rainbowpython/Lantern-Mod), originally created by **Rainbowython** and **DragonOfShadows**.
 
-Colored Lanterns adds **288 lantern variants** in all 16 Minecraft dye colors for Fabric.
+I started this fork to learn Java and Minecraft modding, update the original mod for newer Minecraft versions, and experiment with new features.
 
-[Alrax](https://github.com/Alrax) is experimenting with a few updates to [the original mod](https://github.com/rainbowpython/Lantern-Mod) in this fork.
+Updated it to v26.3 and added copper lanterns that oxidize and can be waxed. I also reworked how the mod generates recipes, models, and other resources using Fabric's data generation APIs.
 
 ## Features
 
