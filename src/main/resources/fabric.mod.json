@@ -1,6 +1,6 @@
 {
 	"schemaVersion": 1,
-	"id": "lantern-mod",
+	"id": "colored-lanterns",
 	"version": "${version}",
 	"name": "Colored Lanterns",
 	"description": "Simple mod adding colored lanterns, with darker, tinted varients!",
@@ -13,14 +13,14 @@
 		"sources": "https://github.com/rainbowpython/Lantern-Mod/tree/main"
 	},
 	"license": "MIT",
-	"icon": "assets/lantern-mod/icon.png",
+	"icon": "assets/colored-lanterns/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.example.name.modid.LanternMod"
+			"io.github.alrax.lanternmod.LanternMod"
 		],
 		"fabric-datagen": [
-			"com.example.name.modid.LanternModDataGenerator"
+			"io.github.alrax.lanternmod.LanternModDataGenerator"
 		]
 	},
 	"depends": {
