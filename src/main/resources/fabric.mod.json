@@ -3,14 +3,13 @@
 	"id": "colored-lanterns",
 	"version": "${version}",
 	"name": "Colored Lanterns",
-	"description": "Simple mod adding colored lanterns, with darker, tinted varients!",
+	"description": "Adds colored and tinted lanterns, including copper variants that oxidize and can be waxed.",
 	"authors": [
-		"Rainbowython",
-		"DragonOfShadows"
+		"Alrax"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/rainbowpython/Lantern-Mod/tree/main"
+		"homepage": "https://github.com/Alrax/Lantern-Mod#readme",
+		"sources": "https://github.com/Alrax/Lantern-Mod"
 	},
 	"license": "MIT",
 	"icon": "assets/colored-lanterns/icon.png",
@@ -28,8 +27,5 @@
 		"minecraft": "~26.3",
 		"java": ">=25",
 		"fabric-api": ">=0.169.0"
-	},
-	"suggests": {
-		"another-mod": "*"
 	}
 }
