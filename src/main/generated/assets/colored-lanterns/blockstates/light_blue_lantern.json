@@ -4,7 +4,7 @@
       "model": "colored-lanterns:block/light_blue_lantern"
     },
     "hanging=true": {
-      "model": "colored-lanterns:block/light_blue_hanging_lantern"
+      "model": "colored-lanterns:block/light_blue_lantern_hanging"
     }
   }
 }

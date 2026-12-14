@@ -4,7 +4,7 @@
       "model": "colored-lanterns:block/yellow_lantern"
     },
     "hanging=true": {
-      "model": "colored-lanterns:block/yellow_hanging_lantern"
+      "model": "colored-lanterns:block/yellow_lantern_hanging"
     }
   }
 }

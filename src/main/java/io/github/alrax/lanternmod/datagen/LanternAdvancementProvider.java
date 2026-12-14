@@ -5,7 +5,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 
 import io.github.alrax.lanternmod.LanternMod;
-import io.github.alrax.lanternmod.block.Lantern;
+import io.github.alrax.lanternmod.block.LanternVariant;
 import io.github.alrax.lanternmod.block.ModBlocks;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricAdvancementProvider;
@@ -18,24 +18,35 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 
-public class LanternModAdvancementProvider extends FabricAdvancementProvider {
-    static final Identifier FIRST_COLORED = Identifier.fromNamespaceAndPath(LanternMod.MOD_ID, "first_colored_lantern");
-    static final Identifier FIRST_TINTED = Identifier.fromNamespaceAndPath(LanternMod.MOD_ID, "first_tinted_lantern");
+public class LanternAdvancementProvider extends FabricAdvancementProvider {
+    static final Identifier FIRST_COLORED = LanternMod.id("first_colored_lantern");
+    static final Identifier FIRST_TINTED = LanternMod.id("first_tinted_lantern");
 
-    public LanternModAdvancementProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+    public LanternAdvancementProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries);
     }
 
     @Override
     public void generateAdvancement(HolderLookup.Provider registries, Consumer<AdvancementHolder> consumer) {
-        List<ModBlocks.LanternPair> pairs = ModBlocks.lanternPairs();
-        Lantern[] colored = pairs.stream().map(ModBlocks.LanternPair::colored).toArray(Lantern[]::new);
-        Lantern[] tinted = pairs.stream().map(ModBlocks.LanternPair::tinted).toArray(Lantern[]::new);
+        List<LanternVariant> variants = ModBlocks.lanternVariants();
+        LanternVariant tintedRed = variants.stream()
+                .filter(variant -> variant.color() == DyeColor.RED
+                        && variant.base() == Blocks.SOUL_LANTERN
+                        && variant.tinted())
+                .findFirst()
+                .orElseThrow(() -> new IllegalStateException("Missing tinted red soul lantern for advancement icons"));
+        Block[] colored = variants.stream().filter(variant -> !variant.tinted())
+                .map(LanternVariant::block).toArray(Block[]::new);
+        Block[] tinted = variants.stream().filter(LanternVariant::tinted)
+                .map(LanternVariant::block).toArray(Block[]::new);
         var items = registries.lookupOrThrow(Registries.ITEM);
 
         AdvancementHolder firstColored = new Advancement.Builder()
-                .rootDisplay(colored[0].asItem(),
+                .rootDisplay(tintedRed.coloredBlock().asItem(),
                         Component.translatable(FIRST_COLORED.toLanguageKey("advancements", "title")),
                         Component.translatable(FIRST_COLORED.toLanguageKey("advancements", "description")),
                         Identifier.withDefaultNamespace("gui/advancements/backgrounds/stone"),
@@ -47,7 +58,7 @@ public class LanternModAdvancementProvider extends FabricAdvancementProvider {
 
         consumer.accept(new Advancement.Builder()
                 .parent(firstColored)
-                .display(tinted[0].asItem(),
+                .display(tintedRed.block().asItem(),
                         Component.translatable(FIRST_TINTED.toLanguageKey("advancements", "title")),
                         Component.translatable(FIRST_TINTED.toLanguageKey("advancements", "description")),
                         AdvancementType.TASK, true, false, false)

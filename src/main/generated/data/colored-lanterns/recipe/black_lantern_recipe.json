@@ -1,6 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
-  "group": "colored-lanterns:colored_lanterns",
+  "group": "colored-lanterns:colored_soul_lantern",
   "key": {
     "!": "minecraft:soul_lantern",
     "#": "minecraft:black_stained_glass"

@@ -7,21 +7,21 @@
           {
             "items": [
               "colored-lanterns:tinted_white_lantern",
+              "colored-lanterns:tinted_light_gray_lantern",
+              "colored-lanterns:tinted_gray_lantern",
+              "colored-lanterns:tinted_black_lantern",
+              "colored-lanterns:tinted_brown_lantern",
+              "colored-lanterns:tinted_red_lantern",
               "colored-lanterns:tinted_orange_lantern",
-              "colored-lanterns:tinted_magenta_lantern",
-              "colored-lanterns:tinted_light_blue_lantern",
               "colored-lanterns:tinted_yellow_lantern",
               "colored-lanterns:tinted_lime_lantern",
-              "colored-lanterns:tinted_pink_lantern",
-              "colored-lanterns:tinted_gray_lantern",
-              "colored-lanterns:tinted_light_gray_lantern",
-              "colored-lanterns:tinted_cyan_lantern",
-              "colored-lanterns:tinted_purple_lantern",
-              "colored-lanterns:tinted_blue_lantern",
-              "colored-lanterns:tinted_brown_lantern",
               "colored-lanterns:tinted_green_lantern",
-              "colored-lanterns:tinted_red_lantern",
-              "colored-lanterns:tinted_black_lantern"
+              "colored-lanterns:tinted_cyan_lantern",
+              "colored-lanterns:tinted_light_blue_lantern",
+              "colored-lanterns:tinted_blue_lantern",
+              "colored-lanterns:tinted_purple_lantern",
+              "colored-lanterns:tinted_magenta_lantern",
+              "colored-lanterns:tinted_pink_lantern"
             ]
           }
         ]
@@ -35,7 +35,7 @@
       "translate": "advancements.colored-lanterns.first_tinted_lantern.description"
     },
     "icon": {
-      "id": "colored-lanterns:tinted_white_lantern"
+      "id": "colored-lanterns:tinted_red_lantern"
     },
     "title": {
       "translate": "advancements.colored-lanterns.first_tinted_lantern.title"

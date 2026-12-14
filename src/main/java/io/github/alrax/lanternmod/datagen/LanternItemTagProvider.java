@@ -7,9 +7,9 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.tags.BlockItemTags;
 
-public class LanternModItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
-    public LanternModItemTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries,
-            LanternModBlockTagProvider blockTags) {
+public class LanternItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
+    public LanternItemTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries,
+            LanternBlockTagProvider blockTags) {
         super(output, registries, blockTags);
     }
 
